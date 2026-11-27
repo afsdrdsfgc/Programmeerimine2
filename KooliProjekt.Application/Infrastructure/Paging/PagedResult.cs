@@ -1,14 +1,13 @@
 ﻿using System.Collections.Generic;
 
-namespace KooliProjekt.Application.Infrastructure.Paging
+namespace KooliProjekt.Application.Models
 {
-    public class PagedResult<T> : PagedResultBase
+    public class PagedResult<T>
     {
-        public IList<T> Results { get; set; }
-
-        public PagedResult()
-        {
-            Results = new List<T>();
-        }
+        public List<T> Items { get; set; } = new List<T>();
+        public int Page { get; set; }
+        public int PageSize { get; set; }
+        public int TotalCount { get; set; }
+        public int TotalPages { get; set; }
     }
 }
