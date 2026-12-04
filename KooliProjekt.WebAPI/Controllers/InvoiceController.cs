@@ -22,7 +22,7 @@ namespace KooliProjekt.WebApi.Controllers
         [HttpGet]
         public async Task<ActionResult<List<Invoice>>> GetAll(CancellationToken cancellationToken)
         {
-            var result = await _mediator.Send(new ListInvoicesQuery(), cancellationToken);
+            var result = await _mediator.Send(new ListInvoiceQuery(), cancellationToken);
             return Ok(result);
         }
 
@@ -33,6 +33,30 @@ namespace KooliProjekt.WebApi.Controllers
             if (result == null)
             {
                 return NotFound();
+            }
+
+            return Ok(result);
+        }
+
+        [HttpPost("save")]
+        public async Task<IActionResult> Save([FromBody] SaveInvoiceCommand command, CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(command, cancellationToken);
+            if (result.HasErrors)
+            {
+                return BadRequest(result);
+            }
+
+            return Ok(result);
+        }
+
+        [HttpDelete("{id:int}")]
+        public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(new DeleteInvoiceCommand { Id = id }, cancellationToken);
+            if (result.HasErrors)
+            {
+                return BadRequest(result);
             }
 
             return Ok(result);

@@ -10,11 +10,11 @@ namespace KooliProjekt.WebApi.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class ClientsController : ControllerBase
+    public class ClientController : ControllerBase
     {
         private readonly IMediator _mediator;
 
-        public ClientsController(IMediator mediator)
+        public ClientController(IMediator mediator)
         {
             _mediator = mediator;
         }
@@ -33,6 +33,30 @@ namespace KooliProjekt.WebApi.Controllers
             if (result == null)
             {
                 return NotFound();
+            }
+
+            return Ok(result);
+        }
+
+        [HttpPost("save")]
+        public async Task<IActionResult> Save([FromBody] SaveClientCommand command, CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(command, cancellationToken);
+            if (result.HasErrors)
+            {
+                return BadRequest(result);
+            }
+
+            return Ok(result);
+        }
+
+        [HttpDelete("{id:int}")]
+        public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(new DeleteClientCommand { Id = id }, cancellationToken);
+            if (result.HasErrors)
+            {
+                return BadRequest(result);
             }
 
             return Ok(result);
